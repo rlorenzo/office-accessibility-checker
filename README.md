@@ -7,11 +7,11 @@
 [![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-blue?logo=powershell)](https://learn.microsoft.com/en-us/powershell/)
 ![Cross-platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 
-A command-line tool that checks Word, Excel, and PowerPoint files for accessibility problems — the same kinds of issues Microsoft's built-in Accessibility Checker reports. No copy of Office required. Runs on Windows, macOS, and Linux.
+A command-line tool that checks Word, Excel, and PowerPoint files for accessibility problems, the same kinds of issues Microsoft's built-in Accessibility Checker reports. No copy of Office required. Runs on Windows, macOS, and Linux.
 
 ## Requirements
 
-Windows PowerShell 5.1 or PowerShell 7+. Windows 10/11 ships 5.1 preinstalled, so nothing to install there. On macOS and Linux, install PowerShell 7 — Microsoft maintains [install instructions](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell).
+Windows PowerShell 5.1 or PowerShell 7+. Windows 10/11 ships 5.1 preinstalled, so nothing to install there. On macOS and Linux, install PowerShell 7 using Microsoft's [install instructions](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell).
 
 ## Install
 
@@ -33,7 +33,7 @@ cd office-accessibility-checker
 ./scripts/check-office-accessibility.ps1 path/to/file.docx
 ```
 
-The rest of this README uses the script form (`./scripts/check-office-accessibility.ps1`). Module users can substitute `Test-OfficeAccessibility` — the parameters are identical.
+The rest of this README uses the script form (`./scripts/check-office-accessibility.ps1`). Module users can substitute `Test-OfficeAccessibility`. The parameters are identical.
 
 ## Checking a file
 
@@ -53,7 +53,7 @@ For the full list of issues, add `-Format detailed`:
 # FAIL report.docx: MissingAltText
 ```
 
-Issues come in three categories: **ERROR** (likely blocks people with disabilities — causes `FAIL`), **WARNING** (hard to use), and **TIP** (room to improve). Only ERRORs cause the script to exit non-zero, so you can wire it into CI without warnings tripping a build.
+Issues come in three categories: **ERROR** (likely blocks people with disabilities; causes `FAIL`), **WARNING** (hard to use), and **TIP** (room to improve). Only ERRORs cause the script to exit non-zero, so you can wire it into CI without warnings tripping a build.
 
 ## Checking many files at once
 
@@ -85,12 +85,12 @@ Only fixes that don't drastically change how the document looks are applied:
 |---|---|---|
 | Word | Missing table headers | Marks the first row of each table as a header. |
 | Word | Repeated blanks | Replaces 3+ spaces with a tab (Microsoft's recommended remediation). |
-| Word, Excel, PowerPoint | Low contrast text | Nudges the text color to the closest shade that meets WCAG contrast — same hue, just a bit darker or lighter. |
+| Word, Excel, PowerPoint | Low contrast text | Nudges the text color to the closest shade that meets WCAG contrast, with the same hue but a bit darker or lighter. |
 | Excel | Missing table headers | Re-enables the header row Excel disabled. |
 | Excel | Red-only negative numbers | Adds a leading `-` so negatives are also distinguishable for color-blind readers. |
 | PowerPoint | Missing table headers | Turns on the table's header-row option. |
 
-Things that need human judgement — writing alt text, naming a slide, picking a meaningful link label, unmerging cells — are not autofixed.
+Things that need human judgement (writing alt text, naming a slide, picking a meaningful link label, unmerging cells) are not autofixed.
 
 ## What it checks
 
@@ -132,13 +132,13 @@ Things that need human judgement — writing alt text, naming a slide, picking a
 | WARNING | Low contrast | Text whose color contrast falls below 4.5:1. |
 | WARNING | Non-descriptive link text | Hyperlinks that read "click here", "more", the URL itself, etc. |
 
-For exact behavior — including OOXML-level details, intentional exemptions, and best-effort caveats — see [`docs/RULES.md`](docs/RULES.md). Microsoft's full rule reference lives [here][rules].
+For exact behavior, including OOXML-level details, intentional exemptions, and best-effort caveats, see [`docs/RULES.md`](docs/RULES.md). Microsoft's full rule reference lives [here][rules].
 
 ## A few things to know
 
 - **Contrast checking is best-effort.** It only catches problems where both colors are explicitly set. Theme colors and inherited styles are skipped.
 - **Macro-enabled files** (`.docm`/`.xlsm`/`.pptm`) work the same way as their non-macro versions.
-- **Legacy `.doc`/`.xls`/`.ppt` files are not supported** — re-save them as the modern format first.
+- **Legacy `.doc`/`.xls`/`.ppt` files are not supported**; re-save them as the modern format first.
 
 ## Exit codes
 
@@ -164,4 +164,3 @@ To use a different copy of the Open XML SDK, set `$env:OPENXML_SDK_PATH`.
 MIT. See [LICENSE](LICENSE). Security disclosures: [SECURITY.md](SECURITY.md).
 
 [rules]: https://support.microsoft.com/en-us/office/rules-for-the-accessibility-checker-651e08f2-0fc3-4e10-aaca-74b4a67101c1
-[sdk]: https://www.nuget.org/packages/documentformat.openxml
